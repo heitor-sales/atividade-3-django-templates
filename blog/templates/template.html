@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<body>
+    <h1>Olá, {{usuario}}!</h1>
+    <p>Número passado multiplicado por 2: {{resultado}}</p>
+    <p>Data e hora atual: {% now "d/m/y" %}</p>
+    {% if is_logged_in %}
+    <p>Bem-vindo de volta!</p>
+    {% else %}
+    <p>Faça login para continuar.</p>
+    {% endif %}
+    {% if idade >= 18 %}
+    <p>Maior de idade</p>
+    {% else %}
+    <p>Menor de idade</p>
+    {% endif %}
+    {% if role == "admin" %}
+    <p>Role: admin</p>
+    {% else %}
+    <p>Role: user</p>
+    {% endif %}
+
+    <h2>Lista de Produtos</h2>
+    <table cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Preço</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ produto.nome }}</td>
+                <td>R$ {{ produto.preco|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </body>
+    
+    <h2>Links</h2>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'contato' 0123456789 %}">Contato</a></li>
+    </ul>
+</body>
+</html>

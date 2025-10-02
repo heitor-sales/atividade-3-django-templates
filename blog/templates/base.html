@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Meu blog{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Meu blog</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'contato' 0123456789 %}">Contato</a>
+            <a href="{% url 'about' %}">Sobre</a>
+        </nav>
+    </header>
+
+     <main>
+        {% block content %}
+            <!-- Contéudo padrão -->
+        {% endblock content %}
+    </main>
+
+    <footer>
+        <p>Fim</p>
+    </footer>
+</body>
+</html>
